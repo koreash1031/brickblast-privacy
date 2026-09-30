@@ -1,0 +1,456 @@
+<title>BrickBlast Privacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f1;
+    --surface: #ffffff;
+    --ink: #22201c;
+    --ink-soft: #55524a;
+    --rule: #ded8cb;
+    --accent: #a15c3e;
+    --accent-soft: #f1e2d8;
+    --tag-bg: #eee9df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17140f;
+      --surface: #1f1b15;
+      --ink: #ede7db;
+      --ink-soft: #b9b0a0;
+      --rule: #3a3327;
+      --accent: #e0906a;
+      --accent-soft: #322418;
+      --tag-bg: #29241c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17140f;
+    --surface: #1f1b15;
+    --ink: #ede7db;
+    --ink-soft: #b9b0a0;
+    --rule: #3a3327;
+    --accent: #e0906a;
+    --accent-soft: #322418;
+    --tag-bg: #29241c;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+  }
+  header.title-block {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .title-left { display: flex; align-items: flex-start; gap: 1.25rem; }
+  .mark {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+  }
+  .title-text .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  h1 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 700;
+    font-size: 2rem;
+    margin: 0 0 0.35rem;
+    text-wrap: balance;
+  }
+  [lang="ko"] h1 { font-family: "Noto Sans KR", "Source Serif 4", serif; }
+  .meta {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .lang-switch {
+    flex: none;
+    display: inline-flex;
+    background: var(--tag-bg);
+    border-radius: 999px;
+    padding: 0.25rem;
+    gap: 0.15rem;
+  }
+  .lang-switch button {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-switch button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .lede {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 2.75rem;
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 3rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .toc-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 0.3rem;
+  }
+  .toc a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: flex;
+    gap: 0.6rem;
+  }
+  .toc a:hover { color: var(--accent); }
+  .toc a span.num {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--ink-soft);
+    min-width: 1.2rem;
+  }
+
+  section {
+    margin-bottom: 2.75rem;
+    scroll-margin-top: 1.5rem;
+  }
+  section h2 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 0.9rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  [lang="ko"] section h2 { font-family: "Noto Sans KR", serif; }
+  section h2 .num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+  section p { margin: 0 0 1rem; max-width: 66ch; }
+  section ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  section li { margin-bottom: 0.55rem; max-width: 62ch; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 0.92rem;
+  }
+  caption { text-align: left; font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 0.5rem; }
+  th, td {
+    text-align: left;
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.78rem;
+    font-family: "IBM Plex Mono", monospace;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .contact-card a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .contact-card a:hover { text-decoration: underline; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  a:focus-visible, .toc a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  [data-i18n-page] { display: none; }
+  [data-i18n-page].is-active { display: block; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 2.5rem 1.1rem 4rem; }
+    h1 { font-size: 1.6rem; }
+    header.title-block { flex-direction: column; gap: 1rem; }
+    .title-left { gap: 0.9rem; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="title-block">
+    <div class="title-left">
+      <div class="mark">🧱</div>
+      <div class="title-text">
+        <span class="eyebrow" data-eyebrow>Privacy Policy</span>
+        <h1 data-h1>BrickBlast</h1>
+        <p class="meta" data-meta>Effective October 1, 2026 · gamepsh (developer contact: koreash12@gmail.com)</p>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="en" class="active">EN</button>
+      <button type="button" data-lang-btn="ko">한국어</button>
+    </div>
+  </header>
+
+  <main data-i18n-page="en" lang="en" class="is-active">
+    <p class="lede">This game is a single-player puzzle you can play without creating an account. <strong>We do not collect or store any personal information ourselves.</strong> The only data handling that happens comes from the advertising service used to show ads, described below.</p>
+
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-label">On this page</p>
+      <a href="#collect-en"><span class="num">1</span> What we collect</a>
+      <a href="#ads-en"><span class="num">2</span> Advertising</a>
+      <a href="#storage-en"><span class="num">3</span> Data storage &amp; retention</a>
+      <a href="#children-en"><span class="num">4</span> Children's privacy</a>
+      <a href="#rights-en"><span class="num">5</span> Your choices</a>
+      <a href="#changes-en"><span class="num">6</span> Changes to this policy</a>
+      <a href="#contact-en"><span class="num">7</span> Contact</a>
+    </nav>
+
+    <section id="collect-en">
+      <h2><span class="num">01</span> What we collect</h2>
+      <p>The game itself does not ask you to sign in, and does not collect your name, email, location, or any other personal information. Your progress (levels cleared, score, settings) is saved locally on your device.</p>
+    </section>
+
+    <section id="ads-en">
+      <h2><span class="num">02</span> Advertising</h2>
+      <p>The app shows ads through a third-party ad network. To serve and measure ads, that network may automatically collect technical data from your device:</p>
+      <table>
+        <caption>Data handled by the ad network, not by us directly</caption>
+        <thead>
+          <tr><th>Data type</th><th>Purpose</th><th>Shared with</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Advertising ID</td><td>Ad personalization &amp; frequency capping</td><td><span class="tag">Ad network</span></td></tr>
+          <tr><td>Device &amp; app info</td><td>Fraud prevention, diagnostics</td><td><span class="tag">Ad network</span></td></tr>
+          <tr><td>Approximate location</td><td>Region-relevant ads</td><td><span class="tag">Ad network</span></td></tr>
+        </tbody>
+      </table>
+      <p>This data is handled under the ad network's own privacy policy, not stored on our servers, since we don't operate any. You can reset or limit your device's advertising ID at any time in your phone's system settings.</p>
+    </section>
+
+    <section id="storage-en">
+      <h2><span class="num">03</span> Data storage &amp; retention</h2>
+      <p>All gameplay data lives in local storage on your device. Uninstalling the app removes it. We have no backend server and keep no copy of it.</p>
+    </section>
+
+    <section id="children-en">
+      <h2><span class="num">04</span> Children's privacy</h2>
+      <p>The game is suitable for a general audience and is not directed at collecting personal information from children. We don't knowingly collect personal information from anyone, regardless of age.</p>
+    </section>
+
+    <section id="rights-en">
+      <h2><span class="num">05</span> Your choices</h2>
+      <ul>
+        <li>Turn off ad personalization from your device's ad settings (Android: Settings → Privacy → Ads).</li>
+        <li>Reset your advertising identifier at any time.</li>
+        <li>Uninstall the app to remove all locally stored data.</li>
+      </ul>
+    </section>
+
+    <section id="changes-en">
+      <h2><span class="num">06</span> Changes to this policy</h2>
+      <p>If this policy changes, the updated version will be posted at this same address with a new effective date above.</p>
+    </section>
+
+    <section id="contact-en">
+      <h2><span class="num">07</span> Contact</h2>
+      <div class="contact-card">
+        <span>Questions about this policy or the app's data handling:</span>
+        <a href="mailto:koreash12@gmail.com">koreash12@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>BrickBlast — Privacy Policy</footer>
+  </main>
+
+  <main data-i18n-page="ko" lang="ko">
+    <p class="lede">이 게임은 계정을 만들지 않고도 즐길 수 있는 싱글플레이 퍼즐 게임입니다. <strong>당사는 이용자의 개인정보를 직접 수집하거나 저장하지 않습니다.</strong> 아래에서 설명하는 광고 서비스에서만 일부 데이터가 처리됩니다.</p>
+
+    <nav class="toc" aria-label="목차">
+      <p class="toc-label">목차</p>
+      <a href="#collect-ko"><span class="num">1</span> 수집하는 정보</a>
+      <a href="#ads-ko"><span class="num">2</span> 광고</a>
+      <a href="#storage-ko"><span class="num">3</span> 데이터 저장 및 보관</a>
+      <a href="#children-ko"><span class="num">4</span> 아동의 개인정보 보호</a>
+      <a href="#rights-ko"><span class="num">5</span> 이용자의 선택권</a>
+      <a href="#changes-ko"><span class="num">6</span> 정책 변경</a>
+      <a href="#contact-ko"><span class="num">7</span> 문의처</a>
+    </nav>
+
+    <section id="collect-ko">
+      <h2><span class="num">01</span> 수집하는 정보</h2>
+      <p>이 게임은 로그인을 요구하지 않으며, 이름, 이메일, 위치 등 어떠한 개인정보도 수집하지 않습니다. 게임 진행 상황(클리어한 레벨, 점수, 설정 등)은 기기 내부에만 저장됩니다.</p>
+    </section>
+
+    <section id="ads-ko">
+      <h2><span class="num">02</span> 광고</h2>
+      <p>이 앱은 제3자 광고 네트워크를 통해 광고를 표시합니다. 광고 게재 및 측정을 위해 해당 네트워크가 기기에서 다음과 같은 기술 정보를 자동으로 수집할 수 있습니다.</p>
+      <table>
+        <caption>당사가 아닌 광고 네트워크가 처리하는 데이터</caption>
+        <thead>
+          <tr><th>데이터 유형</th><th>목적</th><th>공유 대상</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>광고 식별자</td><td>광고 개인화 및 노출 빈도 제한</td><td><span class="tag">광고 네트워크</span></td></tr>
+          <tr><td>기기 및 앱 정보</td><td>부정행위 방지, 진단</td><td><span class="tag">광고 네트워크</span></td></tr>
+          <tr><td>대략적인 위치</td><td>지역 맞춤 광고</td><td><span class="tag">광고 네트워크</span></td></tr>
+        </tbody>
+      </table>
+      <p>이 데이터는 당사 서버가 아닌 해당 광고 네트워크의 자체 개인정보처리방침에 따라 처리됩니다(당사는 서버를 운영하지 않습니다). 기기 설정에서 언제든지 광고 식별자를 재설정하거나 제한할 수 있습니다.</p>
+    </section>
+
+    <section id="storage-ko">
+      <h2><span class="num">03</span> 데이터 저장 및 보관</h2>
+      <p>모든 게임 데이터는 이용자의 기기 내부 저장소에만 보관됩니다. 앱을 삭제하면 함께 삭제되며, 당사는 별도의 서버나 사본을 보관하지 않습니다.</p>
+    </section>
+
+    <section id="children-ko">
+      <h2><span class="num">04</span> 아동의 개인정보 보호</h2>
+      <p>이 게임은 전 연령대가 이용할 수 있으며, 아동으로부터 개인정보를 수집할 목적으로 설계되지 않았습니다. 당사는 연령과 관계없이 누구로부터도 개인정보를 고의로 수집하지 않습니다.</p>
+    </section>
+
+    <section id="rights-ko">
+      <h2><span class="num">05</span> 이용자의 선택권</h2>
+      <ul>
+        <li>기기의 광고 설정에서 광고 개인화를 끌 수 있습니다 (Android: 설정 → 개인정보 보호 → 광고).</li>
+        <li>언제든지 광고 식별자를 재설정할 수 있습니다.</li>
+        <li>앱을 삭제하면 기기에 저장된 모든 데이터가 함께 삭제됩니다.</li>
+      </ul>
+    </section>
+
+    <section id="changes-ko">
+      <h2><span class="num">06</span> 정책 변경</h2>
+      <p>본 정책이 변경되는 경우, 동일한 주소에 새로운 시행일과 함께 업데이트된 내용이 게시됩니다.</p>
+    </section>
+
+    <section id="contact-ko">
+      <h2><span class="num">07</span> 문의처</h2>
+      <div class="contact-card">
+        <span>본 정책이나 데이터 처리에 관한 문의:</span>
+        <a href="mailto:koreash12@gmail.com">koreash12@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>BrickBlast — 개인정보처리방침</footer>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var pages = document.querySelectorAll('[data-i18n-page]');
+    var buttons = document.querySelectorAll('[data-lang-btn]');
+    var eyebrow = document.querySelector('[data-eyebrow]');
+    var meta = document.querySelector('[data-meta]');
+    var labels = {
+      en: { eyebrow: 'Privacy Policy', meta: 'Effective October 1, 2026 · gamepsh (developer contact: koreash12@gmail.com)' },
+      ko: { eyebrow: '개인정보처리방침', meta: '시행일 2026년 10월 1일 · gamepsh (개발자 문의: koreash12@gmail.com)' }
+    };
+
+    function setLang(lang) {
+      pages.forEach(function (p) {
+        p.classList.toggle('is-active', p.getAttribute('data-i18n-page') === lang);
+      });
+      buttons.forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-lang-btn') === lang);
+      });
+      eyebrow.textContent = labels[lang].eyebrow;
+      meta.textContent = labels[lang].meta;
+      document.documentElement.setAttribute('lang', lang);
+      try { localStorage.setItem('brickblast-privacy-lang', lang); } catch (e) {}
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang-btn')); });
+    });
+
+    var initial = 'en';
+    try {
+      var saved = localStorage.getItem('brickblast-privacy-lang');
+      if (saved === 'en' || saved === 'ko') {
+        initial = saved;
+      } else if ((navigator.language || '').toLowerCase().indexOf('ko') === 0) {
+        initial = 'ko';
+      }
+    } catch (e) {
+      if ((navigator.language || '').toLowerCase().indexOf('ko') === 0) initial = 'ko';
+    }
+    setLang(initial);
+  })();
+</script>
